@@ -1,0 +1,29 @@
+Pegasus closed loop, feedback linearization vs PID (2026-11-27 09:13)
+Ts 0.005 s; gains kp [8 36 36 4], kd [5 12 12 4], ki [4 0 0 0] (outputs z phi theta psi)
+rise 10-90 %, overshoot, settling to 2 % of the step, steady error = mean of the last 0.5 s
+
+height   FL   max |z - z_d| 0.0183 m (filtered step, wf 2.0 rad/s)
+height   FL   rise 1.66 s, overshoot 0.0 %, settling 3.01 s, steady error 0.00013 m; thrust 3.45..5.23 N; max |height change| 0.000 m, max |other angles| 0.00 deg
+height   PID  max |z - z_d| 0.0183 m (filtered step, wf 2.0 rad/s)
+height   PID  rise 1.66 s, overshoot 0.0 %, settling 3.01 s, steady error 0.00013 m; thrust 3.45..5.23 N; max |height change| 0.000 m, max |other angles| 0.00 deg
+roll     FL   rise 0.52 s, overshoot 0.0 %, settling 1.03 s, steady error 0.00022 deg; thrust 3.57..3.83 N; max |height change| 0.001 m, max |other angles| 0.00 deg
+roll     PID  rise 0.52 s, overshoot 0.0 %, settling 1.03 s, steady error 0.00022 deg; thrust 3.57..3.83 N; max |height change| 0.015 m, max |other angles| 0.00 deg
+roll30   FL   rise 0.52 s, overshoot 0.0 %, settling 1.03 s, steady error 0.00066 deg; thrust 3.32..4.28 N; max |height change| 0.010 m, max |other angles| 0.00 deg
+roll30   PID  rise 0.52 s, overshoot 0.0 %, settling 1.03 s, steady error 0.00066 deg; thrust 3.32..4.38 N; max |height change| 0.153 m, max |other angles| 0.00 deg
+yaw      FL   rise 1.63 s, overshoot 0.0 %, settling 2.97 s, steady error 0.0054 deg; thrust 1.42..5.98 N; max |height change| 0.000 m, max |other angles| 0.00 deg
+yaw      PID  rise 1.63 s, overshoot 0.0 %, settling 2.97 s, steady error 0.0054 deg; thrust 1.42..5.98 N; max |height change| 0.000 m, max |other angles| 0.00 deg
+yawroll  FL   max |pitch| after the roll step 0.08 deg (during the turn: yaw rate 1.50 rad/s); roll 10.0 deg at 5 s; max |height change| 0.001 m; thrust 3.06..4.35 N
+yawroll  PID  max |pitch| after the roll step 3.83 deg (during the turn: yaw rate 1.50 rad/s); roll 7.9 deg at 5 s; max |height change| 0.012 m; thrust 3.06..4.35 N
+heavy        height: overshoot 0.0 %, settling 3.90 s, steady error 0.000 m (predicted without integral: 0.2 g / kp = 0.245 m); thrust 3.70..6.15 N
+heavy_noint  height: overshoot 0.0 %, settling NaN s, steady error 0.245 m (predicted without integral: 0.2 g / kp = 0.245 m); thrust 3.70..6.10 N
+pulse    FL   peak roll 6.81 deg at 1.27 s, back within 1 deg at 1.62 s; max |pitch| 0.00, |yaw| 0.00 deg; max |height change| 0.000 m; thrust 3.49..3.95 N
+pulse    PID  peak roll 6.81 deg at 1.27 s, back within 1 deg at 1.62 s; max |pitch| 0.00, |yaw| 0.00 deg; max |height change| 0.002 m; thrust 3.48..3.93 N
+hold     FL   position within 5 cm of (2, 1) m at 6.99 s; max tilt 9.6 deg; height 1.000 m at 12 s; after the pulse at 12 s max position error 0.208 m, at 20 s 0.002 m; thrust 3.45..5.47 N
+fsa       0.00 s DISARMED -> 0.50 s ARMED -> 1.00 s TAKEOFF -> 2.88 s HOVER -> 8.00 s LAND -> 11.14 s DISARMED; max height 1.059 m, height at the end -0.025 m, max tilt 0.0 deg, thrust 0.00..4.79 N
+fsa_fail  0.00 s DISARMED -> 0.50 s ARMED -> 1.00 s TAKEOFF -> 2.88 s HOVER -> 6.11 s FAILSAFE; max height 1.059 m, height at the end -0.025 m, max tilt 179.7 deg, thrust 0.00..8.00 N
+
+sampled loop (Ts 5 ms, motor lag 0.05 s, one-sample delay), largest pole magnitude:
+  z     0.9941
+  phi   0.9799
+  theta 0.9799
+  psi   0.9923

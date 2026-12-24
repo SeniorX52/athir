@@ -1,0 +1,11 @@
+# Build and run outputs
+*.o
+*.obj
+*.slxc
+*.asv
+slprj/
+__pycache__/
+control/test/t
+control/guide/
+report/figures/
+sim/logs/

@@ -1,0 +1,33 @@
+Lie derivatives along X_dot = f(X) + g(X) u, X = [z w phi theta psi p q r], u = [f L M N]
+
+h1 = z
+  L_g h      = [0, 0, 0, 0]
+  L_f h      = w
+  L_g L_f h  = [-(cos(phi)*cos(theta))/m, 0, 0, 0]
+  relative degree r = 2: L_g h = 0 and L_g L_f h ~= 0 (true)
+
+h2 = phi
+  L_g h      = [0, 0, 0, 0]
+  L_f h      = p + r*cos(phi)*tan(theta) + q*sin(phi)*tan(theta)
+  L_g L_f h  = [0, 1/Ix, (sin(phi)*tan(theta))/Iy, (cos(phi)*tan(theta))/Iz]
+  relative degree r = 2: L_g h = 0 and L_g L_f h ~= 0 (true)
+
+h3 = theta
+  L_g h      = [0, 0, 0, 0]
+  L_f h      = q*cos(phi) - r*sin(phi)
+  L_g L_f h  = [0, 0, cos(phi)/Iy, -sin(phi)/Iz]
+  relative degree r = 2: L_g h = 0 and L_g L_f h ~= 0 (true)
+
+h4 = psi
+  L_g h      = [0, 0, 0, 0]
+  L_f h      = (r*cos(phi) + q*sin(phi))/cos(theta)
+  L_g L_f h  = [0, 0, sin(phi)/(Iy*cos(theta)), cos(phi)/(Iz*cos(theta))]
+  relative degree r = 2: L_g h = 0 and L_g L_f h ~= 0 (true)
+
+beta = [L_g L_f h_i] (4 x 4), det(beta) = -cos(phi)/(Ix*Iy*Iz*m)
+  zero only at cos(phi) = 0 (and W needs cos(theta) ~= 0): beta is invertible for |phi|, |theta| < 90 deg
+total relative degree 2+2+2+2 = 8 = order of the subsystem -> no internal dynamics in it
+
+check, 20 random states (tilts up to 60 deg, fast rates):
+  fl_terms.m alpha, beta vs symbolic L_f^2 h, L_g L_f h: max difference 1.4e-14
+  alpha + beta*u vs y_ddot of quad_eom.m (finite differences): max relative difference 2.9e-10

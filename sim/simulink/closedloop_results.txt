@@ -1,0 +1,15 @@
+Pegasus closed loop (our C controller at 400 Hz on the quad model), 22-Nov-2026 14:53:22
+
+1 path: final position error 0.000 m, worst tilt 9.6 deg, yaw at end 90.0 deg (asked 90)
+
+2 spin kicks (at 0.5 s, as SITL's SIM_TWIST), our controller with L1 / without L1:
+   kick     worst error (deg)         pushed (m)  back within 0.5 m (s)
+   flick       6.78 / 8.60         0.02 / 0.06     never left / never left
+   spin       37.73 / 38.88        0.25 / 0.32     never left / never left
+   yaw        48.43 / 49.51        0.00 / 0.00     never left / never left
+
+3 wrong model (J x1.4, motor 2 at 85 %): steady error before the kick 0.10 / 3.87 deg, flick worst 9.51 / 14.91 deg
+   (with L1 / without), worst drift 0.034 / 0.244 m
+
+4 recovery from 150 deg roll, 20 deg pitch: below 90 deg after 0.43 s, below 5 deg after 1.07 s, height lost by then 5.30 m
+   plain law: V from 4.131 to 1.76e-05 J; largest one-step rise 1.08e-07 J (383 of 1600 steps rose)

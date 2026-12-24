@@ -1,0 +1,17 @@
+Sliding mode (SMC) vs feedback linearization (FL) in pegasus_fl.slx, 16-Dec-2026 17:35:55
+SMC gains [z phi theta psi]: lam [3 6 6 2], k [3 6 6 2], eta [2 5 5 1], phi [0.3 0.5 0.5 0.5]
+FL gains: kp [8 36 36 4], kd [5 12 12 4], ki [4 0 0 0]
+
+roll_fl   roll 10 deg: rise 0.52 s, settle 1.03 s, overshoot 0.0 %, height change 1.0 mm
+roll_smc  roll 10 deg: rise 0.42 s, settle 0.82 s, overshoot 0.0 %, height change 0.4 mm
+yr_fl     yaw turn + roll: max |pitch| 0.084 deg, roll at end 10.00 deg
+yr_smc    yaw turn + roll: max |pitch| 0.079 deg, roll at end 10.00 deg
+d_fl      0.05 N m roll moment: steady roll 6.07 deg (peak 6.07), motor-1 command jitter 0.000 N RMS
+d_smc     0.05 N m roll moment: steady roll 2.28 deg (peak 2.28), motor-1 command jitter 0.000 N RMS
+d_sgn     0.05 N m roll moment: steady roll 0.57 deg (peak 0.75), motor-1 command jitter 0.717 N RMS
+h_fl      20 % heavier: steady height error 0.0 cm, lowest dip -20.3 cm, max overshoot -0.0 cm
+h_fl0     20 % heavier: steady height error 24.5 cm, lowest dip -21.5 cm, max overshoot -24.5 cm
+h_smc     20 % heavier: steady height error 6.8 cm, lowest dip -6.3 cm, max overshoot -6.8 cm
+
+boundary-layer bound phi/lam: height 0.10 m, roll 4.8 deg, yaw 14.3 deg
+expected steady roll under 0.05 N m: FL d/kp = 6.07 deg; SMC d/((k+eta/phi) lam) = 2.28 deg

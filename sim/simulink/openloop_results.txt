@@ -1,0 +1,6 @@
+Pegasus open loop (2026-11-13 20:26)
+m 1.51 kg, hover thrust 3.703 N per motor, hover speed 516 rad/s (4929 rpm)
+hover: max |position| 0.00e+00 m, max |angle| 0.00e+00 deg after 6 s
+equal (+2% from 1 s): height 2.40 m and climb rate 0.97 m/s at 6 s; max |angle| 0.0e+00 deg
+motor2 (+1% on motor 2 from 1 s): tilt passes 30 deg at 2.36 s; at 3 s roll -58.3, pitch 39.2, yaw -18.2 deg, height -0.75 m, x -2.27 m, y -2.58 m
+yawroll: body yaw rate r 0.44 rad/s at 2 s; at 4 s yaw 104.4, roll 27.6, pitch -14.4 deg (pitch with the same roll pulse and no yaw turn: 0 deg)

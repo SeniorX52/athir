@@ -1,0 +1,116 @@
+diff --git a/libraries/AC_CustomControl/AC_CustomControl.cpp b/libraries/AC_CustomControl/AC_CustomControl.cpp
+index 831a275d85..df6df9a159 100644
+--- a/libraries/AC_CustomControl/AC_CustomControl.cpp
++++ b/libraries/AC_CustomControl/AC_CustomControl.cpp
+@@ -7,6 +7,7 @@
+ #include "AC_CustomControl_Backend.h"
+ // #include "AC_CustomControl_Empty.h"
+ #include "AC_CustomControl_PID.h"
++#include "AC_CustomControl_Pegasus.h"
+ #include <GCS_MAVLink/GCS.h>
+ #include <AP_Logger/AP_Logger.h>
+ #include <AP_Scheduler/AP_Scheduler.h>
+@@ -16,7 +17,7 @@ const AP_Param::GroupInfo AC_CustomControl::var_info[] = {
+     // @Param: _TYPE
+     // @DisplayName: Custom control type
+     // @Description: Custom control type to be used
+-    // @Values: 0:None, 1:Empty, 2:PID
++    // @Values: 0:None, 1:Empty, 2:PID, 3:Pegasus
+     // @RebootRequired: True
+     // @User: Advanced
+     AP_GROUPINFO_FLAGS("_TYPE", 1, AC_CustomControl, _controller_type, 0, AP_PARAM_FLAG_ENABLE),
+@@ -35,6 +36,10 @@ const AP_Param::GroupInfo AC_CustomControl::var_info[] = {
+     // @Path: AC_CustomControl_PID.cpp
+     AP_SUBGROUPVARPTR(_backend, "2_", 7, AC_CustomControl, _backend_var_info[1]),
+ 
++    // @Group: 3_
++    // @Path: AC_CustomControl_Pegasus.cpp
++    AP_SUBGROUPVARPTR(_backend, "3_", 8, AC_CustomControl, _backend_var_info[2]),
++
+     AP_GROUPEND
+ };
+ 
+@@ -65,6 +70,12 @@ void AC_CustomControl::init(void)
+             _backend = NEW_NOTHROW AC_CustomControl_PID(*this, _ahrs, _att_control, _motors, _dt);
+             _backend_var_info[get_type()] = AC_CustomControl_PID::var_info;
+             break;
++#if AP_CUSTOMCONTROL_PEGASUS_ENABLED
++        case CustomControlType::CONT_PEGASUS:
++            _backend = NEW_NOTHROW AC_CustomControl_Pegasus(*this, _ahrs, _att_control, _motors, _dt);
++            _backend_var_info[get_type()] = AC_CustomControl_Pegasus::var_info;
++            break;
++#endif
+         default:
+             return;
+     }
+@@ -82,7 +93,10 @@ void AC_CustomControl::update(void)
+ 
+         motor_out_rpy = _backend->update();
+ 
+-        motor_set(motor_out_rpy);
++        // the backend may have handed control back to the main controller
++        if (_custom_controller_active) {
++            motor_set(motor_out_rpy);
++        }
+     }
+ }
+ 
+@@ -153,6 +167,7 @@ void AC_CustomControl::set_custom_controller(bool enabled)
+         // don't reset if the empty backend is selected
+         if (_controller_type > CustomControlType::CONT_EMPTY) {
+             reset_main_att_controller();
++            _backend->handover_to_main();
+         }
+     }
+ 
+diff --git a/libraries/AC_CustomControl/AC_CustomControl.h b/libraries/AC_CustomControl/AC_CustomControl.h
+index df7cf12be4..cf98e959cc 100644
+--- a/libraries/AC_CustomControl/AC_CustomControl.h
++++ b/libraries/AC_CustomControl/AC_CustomControl.h
+@@ -14,7 +14,7 @@
+ #include <AP_Motors/AP_MotorsMulticopter.h>
+ 
+ #ifndef CUSTOMCONTROL_MAX_TYPES
+-#define CUSTOMCONTROL_MAX_TYPES 2
++#define CUSTOMCONTROL_MAX_TYPES 3
+ #endif
+ 
+ class AC_CustomControl_Backend;
+@@ -49,6 +49,7 @@ protected:
+         CONT_NONE            = 0,
+         CONT_EMPTY           = 1,
+         CONT_PID             = 2,
++        CONT_PEGASUS         = 3,
+     };            // controller that should be used     
+ 
+     enum class  CustomControlOption {
+diff --git a/libraries/AC_CustomControl/AC_CustomControl_Backend.h b/libraries/AC_CustomControl/AC_CustomControl_Backend.h
+index 10dfb4b41b..eec02a5564 100644
+--- a/libraries/AC_CustomControl/AC_CustomControl_Backend.h
++++ b/libraries/AC_CustomControl/AC_CustomControl_Backend.h
+@@ -28,6 +28,10 @@ public:
+     // set the PID notch sample rates
+     virtual void set_notch_sample_rate(float sample_rate) {};
+ 
++    // called when control goes back to the main controller, after its reset:
++    // a backend can seed the main controller's integrators for a bumpless transfer
++    virtual void handover_to_main() {};
++
+ protected:
+     // References to external libraries
+     AP_AHRS_View*& _ahrs;
+diff --git a/libraries/AC_CustomControl/AC_CustomControl_config.h b/libraries/AC_CustomControl/AC_CustomControl_config.h
+index 368b0b3233..5ac537dd7c 100644
+--- a/libraries/AC_CustomControl/AC_CustomControl_config.h
++++ b/libraries/AC_CustomControl/AC_CustomControl_config.h
+@@ -16,6 +16,10 @@
+ #define AP_CUSTOMCONTROL_EMPTY_ENABLED AP_CUSTOMCONTROL_BACKEND_DEFAULT_ENABLED
+ #endif
+ 
++#ifndef AP_CUSTOMCONTROL_PEGASUS_ENABLED
++#define AP_CUSTOMCONTROL_PEGASUS_ENABLED AP_CUSTOMCONTROL_BACKEND_DEFAULT_ENABLED
++#endif
++
+ #ifndef AP_CUSTOMCONTROL_PID_ENABLED
+ #define AP_CUSTOMCONTROL_PID_ENABLED AP_CUSTOMCONTROL_BACKEND_DEFAULT_ENABLED
+ #endif

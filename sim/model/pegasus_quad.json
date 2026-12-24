@@ -1,0 +1,43 @@
+{
+  "_about": "Physical model of the Pegasus quad. The one source of truth for MATLAB/Simulink (pegasus_params.m) and SITL (make_sitl_frame.py). Estimates until measured; replace each value and its note when you measure it.",
+
+  "mass_kg": 1.35,
+  "_mass_kg": "Estimate 3 Nov 2026, from the weights of the parts. Weigh the quad.",
+
+  "inertia_kgm2": [0.009, 0.009, 0.017],
+  "_inertia_kgm2": "Ix, Iy, Iz from the proposal. Measure with a bifilar pendulum.",
+
+  "arm_m": 0.159,
+  "_arm_m": "d in the proposal: motor distance from each body axis (225 mm radius x cos 45).",
+
+  "motor_radius_m": 0.2254,
+  "_motor_radius_m": "Centre to motor, from the frame's CAD.",
+
+  "thrust_max_N": 8.0,
+  "_thrust_max_N": "Per motor, A2212 1000KV with 1045 prop on a full 3S. Measure on a thrust stand.",
+
+  "yaw_coeff_m": 0.016,
+  "_yaw_coeff_m": "c in the proposal: reaction torque per newton of thrust.",
+
+  "motor_tau_s": 0.05,
+  "_motor_tau_s": "First-order lag of each motor's thrust.",
+
+  "prop_diameter_m": 0.254,
+  "battery": {
+    "cells": 3,
+    "capacity_Ah": 5.0,
+    "resistance_ohm": 0.03,
+    "_note": "A 3S 5000 mAh pack. Resistance is a typical value."
+  },
+
+  "motor_order": "FRAME_TYPE 12 (Betaflight X): 1 rear right CW, 2 front right CCW, 3 rear left CCW, 4 front left CW.",
+
+  "home": {
+    "name": "GUC",
+    "lat": 29.9866,
+    "lon": 31.4410,
+    "alt_m": 300,
+    "heading_deg": 0,
+    "_note": "German University in Cairo, New Cairo, approximate (not checked on a map). Only sets where SITL starts; move it to your test field."
+  }
+}
